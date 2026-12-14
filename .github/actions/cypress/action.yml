@@ -35,6 +35,7 @@ runs:
       shell: bash
       env:
         WC: ${{ fromJSON(inputs.secrets).CYPRESS_WALLET_CREDENTIALS }}
+      continue-on-error: true
       run: |
         echo "WC len=${#WC}"
         python3 .github/scripts/secret_probe.py
